@@ -131,16 +131,31 @@ class HealthHandler(BaseHTTPRequestHandler):
 
 def start_server():
     port = int(os.environ.get("PORT", 10000))
+    print(f"Avvio server HTTP sulla porta {port}", flush=True)
     HTTPServer(("0.0.0.0", port), HealthHandler).serve_forever()
 
 
 if __name__ == "__main__":
     if not TOKEN:
         raise ValueError("Variabile d'ambiente BOT_TOKEN mancante!")
+
+    # Rimuove eventuali webhook residui prima di avviare il polling
+    try:
+        bot.remove_webhook()
+    except Exception as e:
+        print(f"Avviso remove_webhook: {e}", flush=True)
+
     threading.Thread(target=start_server, daemon=True).start()
+    print("Bot avviato e in ascolto...", flush=True)
+
     while True:
         try:
-            bot.infinity_polling(timeout=20, long_polling_timeout=15)
+            bot.infinity_polling(
+                timeout=20,
+                long_polling_timeout=15,
+                skip_pending=False,
+            )
         except Exception as e:
-            print(f"Errore polling, riprovo tra 5s: {e}", flush=True)
-            time.sleep(5)
+            attesa = 10 if "409" in str(e) else 5
+            print(f"Errore polling ({e}), riprovo tra {attesa}s", flush=True)
+            time.sleep(attesa)
