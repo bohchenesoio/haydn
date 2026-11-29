@@ -26,9 +26,31 @@ QA = [
     ("perché si dice che haydn è il padre della sinfonia", 'Perché ne ha fissato la struttura in 4 movimenti e ne ha composto ben 104, dando forma definitiva al genere.'),
 ]
 
+DOMANDE = [
+    "1. Qual è il suo ruolo nella storia della musica?",
+    "2. Dove è nato e quando?",
+    "3. Dove ha lavorato per 30 anni?",
+    "4. Perché ha scritto musica sacra e opere?",
+    "5. Qual è la sua opera più famosa?",
+    "6. Quante sinfonie ha composto?",
+    "7. Cosa significa il nome \"La Sorpresa\"?",
+    "8. Mi puoi suonare una sua sinfonia?",
+    "9. Chi sono stati i suoi allievi più celebri?",
+    "10. Cosa ha in comune Haydn con Mozart?",
+    "11. Perché la Sinfonia n. 45 si chiama \"Il Congedo\"?",
+    "12. Quale tema musicale è diventato l'inno imperiale austriaco?",
+    "13. Perché si chiama \"La Londinese\"?",
+    "14. Che differenza c'era tra la corte Esterházy e Londra?",
+    "15. In quale città è morto?",
+    "16. Perché si dice che Haydn è il \"padre\" della sinfonia?",
+]
+
 @bot.message_handler(commands=['start'])
 def benvenuto(message):
-    bot.send_message(message.chat.id, "Ciao! Scrivi una delle 16 domande e ti rispondo.\n\nEsempio: 'Dove è nato e quando?'")
+    testo = "Ciao! Scrivi una di queste domande:\n\n"
+    for d in DOMANDE:
+        testo += d + "\n"
+    bot.send_message(message.chat.id, testo)
 
 @bot.message_handler(func=lambda message: message.text)
 def rispondi(message):
@@ -40,11 +62,11 @@ def rispondi(message):
             else:
                 bot.send_message(message.chat.id, risposta)
             return
-    bot.send_message(message.chat.id, "Non ho capito. Scrivi /start per un promemoria.")
+    bot.send_message(message.chat.id, "Non ho capito. Scrivi /start per rivedere le domande.")
 
 @bot.message_handler(func=lambda message: not message.text)
 def non_testo(message):
-    bot.send_message(message.chat.id, "Scrivi una domanda in testo. /start per un promemoria.")
+    bot.send_message(message.chat.id, "Scrivi una domanda in testo. /start per rivedere le domande.")
 
 class HealthHandler(BaseHTTPRequestHandler):
     def do_GET(self):
