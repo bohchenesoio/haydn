@@ -1,4 +1,5 @@
 import os
+import re
 import threading
 import time
 import urllib.request
@@ -45,6 +46,14 @@ DOMANDE = [
     "15. In quale città è morto?",
     "16. Perché si dice che Haydn è il \"padre\" della sinfonia?",
 ]
+
+
+def normalizza_testo(testo):
+    testo = testo.lower()
+    testo = testo.replace('"', "").replace("'", "").replace("’", "").replace("«", "").replace("»", "")
+    testo = re.sub(r"[^\w\sàèéìòù]", " ", testo)
+    testo = re.sub(r"\s+", " ", testo).strip()
+    return testo
 
 
 def invia_audio_sinfonia(chat_id):
@@ -94,9 +103,9 @@ def benvenuto(message):
 
 @bot.message_handler(func=lambda message: message.text)
 def rispondi(message):
-    testo = message.text.lower().strip()
+    testo = normalizza_testo(message.text)
     for domanda, risposta in QA:
-        if domanda in testo:
+        if normalizza_testo(domanda) in testo:
             if risposta == "MP3":
                 invia_audio_sinfonia(message.chat.id)
             else:
