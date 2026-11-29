@@ -1,8 +1,9 @@
-import telebot
-import time
 import os
-from http.server import HTTPServer, BaseHTTPRequestHandler
 import threading
+import time
+import urllib.request
+from http.server import BaseHTTPRequestHandler, HTTPServer
+import telebot
 
 TOKEN = os.environ.get("BOT_TOKEN")
 bot = telebot.TeleBot(TOKEN)
@@ -45,12 +46,51 @@ DOMANDE = [
     "16. Perché si dice che Haydn è il \"padre\" della sinfonia?",
 ]
 
-@bot.message_handler(commands=['start'])
+
+def invia_audio_sinfonia(chat_id):
+    url_mp3 = "https://files.catbox.moe/yl85gw.mp3"
+    bot.send_chat_action(chat_id, "upload_audio")
+
+    try:
+        bot.send_audio(
+            chat_id,
+            url_mp3,
+            title="Haydn - Sinfonia n. 100 'Militare'",
+            performer="Franz Joseph Haydn",
+        )
+        return
+    except Exception as e1:
+        print(f"Errore send_audio diretto: {e1}", flush=True)
+
+    try:
+        req = urllib.request.Request(
+            url_mp3,
+            headers={"User-Agent": "Mozilla/5.0"},
+        )
+        with urllib.request.urlopen(req, timeout=25) as resp:
+            audio_bytes = resp.read()
+
+        bot.send_audio(
+            chat_id,
+            audio_bytes,
+            title="Haydn - Sinfonia n. 100 'Militare'",
+            performer="Franz Joseph Haydn",
+        )
+    except Exception as e2:
+        print(f"Errore invio audio tramite bytes: {e2}", flush=True)
+        bot.send_message(
+            chat_id,
+            f"Non sono riuscito a inviare l'audio in questo momento. Puoi ascoltarlo qui: {url_mp3}",
+        )
+
+
+@bot.message_handler(commands=["start"])
 def benvenuto(message):
     testo = "Ciao! Scrivi una di queste domande:\n\n"
     for d in DOMANDE:
         testo += d + "\n"
     bot.send_message(message.chat.id, testo)
+
 
 @bot.message_handler(func=lambda message: message.text)
 def rispondi(message):
@@ -58,28 +98,40 @@ def rispondi(message):
     for domanda, risposta in QA:
         if domanda in testo:
             if risposta == "MP3":
-                bot.send_audio(message.chat.id, "https://files.catbox.moe/yl85gw.mp3", title="Haydn - Sinfonia n. 100 'Militare'", performer="Franz Joseph Haydn")
+                invia_audio_sinfonia(message.chat.id)
             else:
                 bot.send_message(message.chat.id, risposta)
             return
     bot.send_message(message.chat.id, "Non ho capito. Scrivi /start per rivedere le domande.")
 
+
 @bot.message_handler(func=lambda message: not message.text)
 def non_testo(message):
     bot.send_message(message.chat.id, "Scrivi una domanda in testo. /start per rivedere le domande.")
+
 
 class HealthHandler(BaseHTTPRequestHandler):
     def do_GET(self):
         self.send_response(200)
         self.end_headers()
         self.wfile.write(b"ok")
+
     def log_message(self, format, *args):
         pass
+
 
 def start_server():
     port = int(os.environ.get("PORT", 10000))
     HTTPServer(("0.0.0.0", port), HealthHandler).serve_forever()
 
+
 if __name__ == "__main__":
+    if not TOKEN:
+        raise ValueError("Variabile d'ambiente BOT_TOKEN mancante!")
     threading.Thread(target=start_server, daemon=True).start()
-    bot.infinity_polling()   
+    while True:
+        try:
+            bot.infinity_polling(timeout=20, long_polling_timeout=15)
+        except Exception as e:
+            print(f"Errore polling, riprovo tra 5s: {e}", flush=True)
+            time.sleep(5)
