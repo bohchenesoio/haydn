@@ -71,7 +71,7 @@ QA = [
         "Sono morto a Vienna nel 1809.",
     ),
     (
-        "perché si dice che haydn è il padre della sinfonia",
+        "perché si dice che lei è il padre della sinfonia",
         "Si dice così perché ho fissato la struttura in 4 movimenti e ho composto ben 104 sinfonie, dando forma definitiva al genere.",
     ),
 ]
@@ -92,7 +92,7 @@ DOMANDE = [
     "13. Perché si chiama \"La Londinese\"?",
     "14. Che differenza c'era tra la corte Esterházy e Londra?",
     "15. In quale città è morto?",
-    "16. Perché si dice che Haydn è il \"padre\" della sinfonia?",
+    "16. Perché si dice che lei è il \"padre\" della sinfonia?",
 ]
 
 
