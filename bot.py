@@ -11,27 +11,27 @@ bot = telebot.TeleBot(TOKEN)
 
 QA = [
     (
-        "qual è il mio ruolo nella storia della musica",
+        "qual è il suo ruolo nella storia della musica",
         'Sono considerato il "padre della sinfonia e del quartetto d\'archi".',
     ),
     (
-        "dove sono nato e quando",
+        "dove è nato e quando",
         "Sono nato a Rohrau, in Austria, nel 1732.",
     ),
     (
-        "dove ho lavorato per 30 anni",
+        "dove ha lavorato per 30 anni",
         "Ho lavorato per 30 anni al servizio della famiglia Esterházy come Kapellmeister.",
     ),
     (
-        "perché ho scritto musica sacra e opere",
+        "perché ha scritto musica sacra e opere",
         "Da Kapellmeister ero tenuto a comporre per le funzioni religiose di corte (messe, oratori) e per gli eventi privati della famiglia Esterházy.",
     ),
     (
-        "qual è la mia opera più famosa",
+        "qual è la sua opera più famosa",
         "La mia opera più famosa è La Creazione (1798), che considero il mio capolavoro assoluto.",
     ),
     (
-        "quante sinfonie ho composto",
+        "quante sinfonie ha composto",
         "Ho composto 104 sinfonie.",
     ),
     (
@@ -39,15 +39,15 @@ QA = [
         'Significa l\'accordo improvviso nel 2° movimento, che ho pensato per "svegliare" il pubblico distratto.',
     ),
     (
-        "mi puoi suonare una mia sinfonia",
+        "mi puoi suonare una sua sinfonia",
         "MP3",
     ),
     (
-        "chi sono stati i miei allievi più celebri",
+        "chi sono stati i suoi allievi più celebri",
         "Tra i miei allievi più celebri c'è Beethoven, che mi ha considerato un padre spirituale.",
     ),
     (
-        "cosa ho in comune con mozart",
+        "cosa ha in comune haydn con mozart",
         "Io e Mozart ci conoscevamo e ci stimavamo a vicenda; lui mi ha anche dedicato un quartetto d'archi.",
     ),
     (
@@ -55,7 +55,7 @@ QA = [
         'I miei musicisti escono uno a uno durante l\'ultimo movimento: era un "avviso" al principe che volevo andarmene.',
     ),
     (
-        "quale tema musicale mio è diventato l'inno imperiale austriaco",
+        "quale tema musicale è diventato l'inno imperiale austriaco",
         'È il 2° movimento del mio Quartetto op. 76 n. 3, "L\'Imperatore".',
     ),
     (
@@ -67,32 +67,32 @@ QA = [
         "Alla corte Esterházy componevo per un solo padrone, mentre a Londra scrivevo per un pubblico vasto e per i concerti pubblici.",
     ),
     (
-        "in quale città sono morto",
+        "in quale città è morto",
         "Sono morto a Vienna nel 1809.",
     ),
     (
-        "perché si dice che sono il padre della sinfonia",
+        "perché si dice che haydn è il padre della sinfonia",
         "Si dice così perché ho fissato la struttura in 4 movimenti e ho composto ben 104 sinfonie, dando forma definitiva al genere.",
     ),
 ]
 
 DOMANDE = [
-    "1. Qual è il mio ruolo nella storia della musica?",
-    "2. Dove sono nato e quando?",
-    "3. Dove ho lavorato per 30 anni?",
-    "4. Perché ho scritto musica sacra e opere?",
-    "5. Qual è la mia opera più famosa?",
-    "6. Quante sinfonie ho composto?",
+    "1. Qual è il suo ruolo nella storia della musica?",
+    "2. Dove è nato e quando?",
+    "3. Dove ha lavorato per 30 anni?",
+    "4. Perché ha scritto musica sacra e opere?",
+    "5. Qual è la sua opera più famosa?",
+    "6. Quante sinfonie ha composto?",
     "7. Cosa significa il nome \"La Sorpresa\"?",
-    "8. Mi puoi suonare una mia sinfonia?",
-    "9. Chi sono stati i miei allievi più celebri?",
-    "10. Cosa ho in comune con Mozart?",
+    "8. Mi puoi suonare una sua sinfonia?",
+    "9. Chi sono stati i suoi allievi più celebri?",
+    "10. Cosa ha in comune Haydn con Mozart?",
     "11. Perché la Sinfonia n. 45 si chiama \"Il Congedo\"?",
-    "12. Quale tema musicale mio è diventato l'inno imperiale austriaco?",
+    "12. Quale tema musicale è diventato l'inno imperiale austriaco?",
     "13. Perché si chiama \"La Londinese\"?",
     "14. Che differenza c'era tra la corte Esterházy e Londra?",
-    "15. In quale città sono morto?",
-    "16. Perché si dice che sono il \"padre\" della sinfonia?",
+    "15. In quale città è morto?",
+    "16. Perché si dice che Haydn è il \"padre\" della sinfonia?",
 ]
 
 
@@ -167,7 +167,7 @@ def rispondi(message):
             return
     bot.send_message(
         message.chat.id,
-        "Non ho capito. Scrivi /start per rivedere le mie domande.",
+        "Non ho capito. Scrivi /start per rivedere le domande.",
     )
 
 
@@ -175,7 +175,7 @@ def rispondi(message):
 def non_testo(message):
     bot.send_message(
         message.chat.id,
-        "Scrivimi una domanda in testo. Usa /start per rivedere le mie domande.",
+        "Scrivimi una domanda in testo. Usa /start per rivedere le domande.",
     )
 
 
