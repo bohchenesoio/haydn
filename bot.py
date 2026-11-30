@@ -10,47 +10,101 @@ TOKEN = os.environ.get("BOT_TOKEN")
 bot = telebot.TeleBot(TOKEN)
 
 QA = [
-    ("qual è il suo ruolo nella storia della musica", 'Sono considerato il "padre della sinfonia e del quartetto d\'archi".'),
-    ("dove è nato e quando", 'Rohrau, Austria, nel 1732.'),
-    ("dove ha lavorato per 30 anni", 'Al servizio della famiglia Esterházy, come Kapellmeister.'),
-    ("perché ha scritto musica sacra e opere", 'Da Kapellmeister era tenuto a comporre per le funzioni religiose di corte (messe, oratori) e per gli eventi privati della famiglia Esterházy.'),
-    ("qual è la sua opera più famosa", 'La Creazione (1798), il suo capolavoro assoluto.'),
-    ("quante sinfonie ha composto", '104.'),
-    ("cosa significa il nome la sorpresa", 'L\'accordo improvviso nel 2° movimento, pensato per "svegliare" il pubblico distratto.'),
-    ("mi puoi suonare una sua sinfonia", "MP3"),
-    ("chi sono stati i suoi allievi più celebri", 'Beethoven, che lo considerò un padre spirituale.'),
-    ("cosa ha in comune haydn con mozart", 'Si conoscevano e si stimavano a vicenda; Mozart gli dedicò un quartetto d\'archi.'),
-    ("perché la sinfonia n. 45 si chiama il congedo", 'I musicisti escono uno a uno durante l\'ultimo movimento: era un "avviso" al principe che Haydn voleva andarsene.'),
-    ("quale tema musicale è diventato l'inno imperiale austriaco", 'Il 2° movimento del Quartetto op. 76 n. 3, "L\'Imperatore".'),
-    ("perché si chiama la londinese", 'Perché è l\'ultima delle 12 sinfonie composte durante il soggiorno a Londra (1791-1795).'),
-    ("che differenza c'era tra la corte esterházy e londra", 'A Esterházy componeva per un solo padrone; a Londra scriveva per un pubblico vasto e per i concerti pubblici.'),
-    ("in quale città è morto", 'Vienna, nel 1809.'),
-    ("perché si dice che haydn è il padre della sinfonia", 'Perché ne ha fissato la struttura in 4 movimenti e ne ha composto ben 104, dando forma definitiva al genere.'),
+    (
+        "qual è il mio ruolo nella storia della musica",
+        'Sono considerato il "padre della sinfonia e del quartetto d\'archi".',
+    ),
+    (
+        "dove sono nato e quando",
+        "Sono nato a Rohrau, in Austria, nel 1732.",
+    ),
+    (
+        "dove ho lavorato per 30 anni",
+        "Ho lavorato per 30 anni al servizio della famiglia Esterházy come Kapellmeister.",
+    ),
+    (
+        "perché ho scritto musica sacra e opere",
+        "Da Kapellmeister ero tenuto a comporre per le funzioni religiose di corte (messe, oratori) e per gli eventi privati della famiglia Esterházy.",
+    ),
+    (
+        "qual è la mia opera più famosa",
+        "La mia opera più famosa è La Creazione (1798), che considero il mio capolavoro assoluto.",
+    ),
+    (
+        "quante sinfonie ho composto",
+        "Ho composto 104 sinfonie.",
+    ),
+    (
+        "cosa significa il nome la sorpresa",
+        'Significa l\'accordo improvviso nel 2° movimento, che ho pensato per "svegliare" il pubblico distratto.',
+    ),
+    (
+        "mi puoi suonare una mia sinfonia",
+        "MP3",
+    ),
+    (
+        "chi sono stati i miei allievi più celebri",
+        "Tra i miei allievi più celebri c'è Beethoven, che mi ha considerato un padre spirituale.",
+    ),
+    (
+        "cosa ho in comune con mozart",
+        "Io e Mozart ci conoscevamo e ci stimavamo a vicenda; lui mi ha anche dedicato un quartetto d'archi.",
+    ),
+    (
+        "perché la sinfonia n 45 si chiama il congedo",
+        'I miei musicisti escono uno a uno durante l\'ultimo movimento: era un "avviso" al principe che volevo andarmene.',
+    ),
+    (
+        "quale tema musicale mio è diventato l'inno imperiale austriaco",
+        'È il 2° movimento del mio Quartetto op. 76 n. 3, "L\'Imperatore".',
+    ),
+    (
+        "perché si chiama la londinese",
+        "Si chiama così perché è l'ultima delle 12 sinfonie che ho composto durante il mio soggiorno a Londra (1791-1795).",
+    ),
+    (
+        "che differenza c'era tra la corte esterházy e londra",
+        "Alla corte Esterházy componevo per un solo padrone, mentre a Londra scrivevo per un pubblico vasto e per i concerti pubblici.",
+    ),
+    (
+        "in quale città sono morto",
+        "Sono morto a Vienna nel 1809.",
+    ),
+    (
+        "perché si dice che sono il padre della sinfonia",
+        "Si dice così perché ho fissato la struttura in 4 movimenti e ho composto ben 104 sinfonie, dando forma definitiva al genere.",
+    ),
 ]
 
 DOMANDE = [
-    "1. Qual è il suo ruolo nella storia della musica?",
-    "2. Dove è nato e quando?",
-    "3. Dove ha lavorato per 30 anni?",
-    "4. Perché ha scritto musica sacra e opere?",
-    "5. Qual è la sua opera più famosa?",
-    "6. Quante sinfonie ha composto?",
+    "1. Qual è il mio ruolo nella storia della musica?",
+    "2. Dove sono nato e quando?",
+    "3. Dove ho lavorato per 30 anni?",
+    "4. Perché ho scritto musica sacra e opere?",
+    "5. Qual è la mia opera più famosa?",
+    "6. Quante sinfonie ho composto?",
     "7. Cosa significa il nome \"La Sorpresa\"?",
-    "8. Mi puoi suonare una sua sinfonia?",
-    "9. Chi sono stati i suoi allievi più celebri?",
-    "10. Cosa ha in comune Haydn con Mozart?",
+    "8. Mi puoi suonare una mia sinfonia?",
+    "9. Chi sono stati i miei allievi più celebri?",
+    "10. Cosa ho in comune con Mozart?",
     "11. Perché la Sinfonia n. 45 si chiama \"Il Congedo\"?",
-    "12. Quale tema musicale è diventato l'inno imperiale austriaco?",
+    "12. Quale tema musicale mio è diventato l'inno imperiale austriaco?",
     "13. Perché si chiama \"La Londinese\"?",
     "14. Che differenza c'era tra la corte Esterházy e Londra?",
-    "15. In quale città è morto?",
-    "16. Perché si dice che Haydn è il \"padre\" della sinfonia?",
+    "15. In quale città sono morto?",
+    "16. Perché si dice che sono il \"padre\" della sinfonia?",
 ]
 
 
 def normalizza_testo(testo):
     testo = testo.lower()
-    testo = testo.replace('"', "").replace("'", "").replace("’", "").replace("«", "").replace("»", "")
+    testo = (
+        testo.replace('"', "")
+        .replace("'", "")
+        .replace("’", "")
+        .replace("«", "")
+        .replace("»", "")
+    )
     testo = re.sub(r"[^\w\sàèéìòù]", " ", testo)
     testo = re.sub(r"\s+", " ", testo).strip()
     return testo
@@ -89,13 +143,13 @@ def invia_audio_sinfonia(chat_id):
         print(f"Errore invio audio tramite bytes: {e2}", flush=True)
         bot.send_message(
             chat_id,
-            f"Non sono riuscito a inviare l'audio in questo momento. Puoi ascoltarlo qui: {url_mp3}",
+            f"Non sono riuscito a inviarti l'audio in questo momento. Puoi ascoltarlo qui: {url_mp3}",
         )
 
 
 @bot.message_handler(commands=["start"])
 def benvenuto(message):
-    testo = "Ciao! Scrivi una di queste domande:\n\n"
+    testo = "Ciao, sono Franz Joseph Haydn! Scrivimi una di queste domande:\n\n"
     for d in DOMANDE:
         testo += d + "\n"
     bot.send_message(message.chat.id, testo)
@@ -111,12 +165,18 @@ def rispondi(message):
             else:
                 bot.send_message(message.chat.id, risposta)
             return
-    bot.send_message(message.chat.id, "Non ho capito. Scrivi /start per rivedere le domande.")
+    bot.send_message(
+        message.chat.id,
+        "Non ho capito. Scrivi /start per rivedere le mie domande.",
+    )
 
 
 @bot.message_handler(func=lambda message: not message.text)
 def non_testo(message):
-    bot.send_message(message.chat.id, "Scrivi una domanda in testo. /start per rivedere le domande.")
+    bot.send_message(
+        message.chat.id,
+        "Scrivimi una domanda in testo. Usa /start per rivedere le mie domande.",
+    )
 
 
 class HealthHandler(BaseHTTPRequestHandler):
@@ -139,7 +199,6 @@ if __name__ == "__main__":
     if not TOKEN:
         raise ValueError("Variabile d'ambiente BOT_TOKEN mancante!")
 
-    # Rimuove eventuali webhook residui prima di avviare il polling
     try:
         bot.remove_webhook()
     except Exception as e:
