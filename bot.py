@@ -47,7 +47,7 @@ QA = [
         "Tra i miei allievi più celebri c'è Beethoven, che mi ha considerato un padre spirituale.",
     ),
     (
-        "cosa ha in comune haydn con mozart",
+        "cosa ha in comune lei con mozart",
         "Io e Mozart ci conoscevamo e ci stimavamo a vicenda; lui mi ha anche dedicato un quartetto d'archi.",
     ),
     (
@@ -86,7 +86,7 @@ DOMANDE = [
     "7. Cosa significa il nome \"La Sorpresa\"?",
     "8. Mi puoi suonare una sua sinfonia?",
     "9. Chi sono stati i suoi allievi più celebri?",
-    "10. Cosa ha in comune Haydn con Mozart?",
+    "10. Cosa ha in comune lei con Mozart?",
     "11. Perché la Sinfonia n. 45 si chiama \"Il Congedo\"?",
     "12. Quale tema musicale è diventato l'inno imperiale austriaco?",
     "13. Perché si chiama \"La Londinese\"?",
