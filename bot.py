@@ -110,6 +110,21 @@ def normalizza_testo(testo):
     return testo
 
 
+def estrai_numero_domanda(testo_grezzo):
+    pulito = testo_grezzo.strip()
+    match = re.fullmatch(r"0?([1-9]|1[0-6])\s*\.?", pulito)
+    if match:
+        return int(match.group(1))
+    return None
+
+
+def invia_risposta(chat_id, risposta):
+    if risposta == "MP3":
+        invia_audio_sinfonia(chat_id)
+    else:
+        bot.send_message(chat_id, risposta)
+
+
 def invia_audio_sinfonia(chat_id):
     url_mp3 = "https://files.catbox.moe/yl85gw.mp3"
     bot.send_chat_action(chat_id, "upload_audio")
@@ -152,19 +167,24 @@ def benvenuto(message):
     testo = "Ciao, sono Franz Joseph Haydn! Scrivimi una di queste domande:\n\n"
     for d in DOMANDE:
         testo += d + "\n"
+    testo += "\nOppure scrivi i numeri (n./ n)"
     bot.send_message(message.chat.id, testo)
 
 
 @bot.message_handler(func=lambda message: message.text)
 def rispondi(message):
+    numero = estrai_numero_domanda(message.text)
+    if numero is not None:
+        _, risposta = QA[numero - 1]
+        invia_risposta(message.chat.id, risposta)
+        return
+
     testo = normalizza_testo(message.text)
     for domanda, risposta in QA:
         if normalizza_testo(domanda) in testo:
-            if risposta == "MP3":
-                invia_audio_sinfonia(message.chat.id)
-            else:
-                bot.send_message(message.chat.id, risposta)
+            invia_risposta(message.chat.id, risposta)
             return
+
     bot.send_message(
         message.chat.id,
         "Non ho capito. Scrivi /start per rivedere le domande.",
